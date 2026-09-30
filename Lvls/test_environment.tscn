@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://jp16stnkt1km"]
 
-[ext_resource type="Texture2D" uid="uid://b52a5ldkrmylv" path="res://Textures/proto_textures/PNG/Dark/texture_02.png" id="1_tg0c7"]
-[ext_resource type="Texture2D" uid="uid://b1ghdnjsyjy7j" path="res://Textures/proto_textures/PNG/Light/texture_02.png" id="2_mpy1r"]
+[ext_resource type="Texture2D" uid="uid://b52a5ldkrmylv" path="res://Assets/Textures/proto_textures/PNG/Dark/texture_02.png" id="1_tg0c7"]
+[ext_resource type="Texture2D" uid="uid://b1ghdnjsyjy7j" path="res://Assets/Textures/proto_textures/PNG/Light/texture_02.png" id="2_mpy1r"]
 [ext_resource type="PackedScene" uid="uid://bwj5y51b6l1ml" path="res://player.tscn" id="3_mpy1r"]
+[ext_resource type="PackedScene" uid="uid://c17pdo3462k2w" path="res://Assets/Retro Tree Pack/Models/Low Res/GLB/tree_rt_4.glb" id="4_mtpw4"]
+[ext_resource type="PackedScene" uid="uid://6y5m0w46v8h" path="res://Assets/Retro Tree Pack/Models/Low Res/GLB/tree_rt_2_1.glb" id="5_kkdpn"]
+[ext_resource type="PackedScene" uid="uid://cwo0xv6xk2pwy" path="res://Assets/Retro Tree Pack/Models/Low Res/GLB/tree_rt_1.glb" id="6_q11tq"]
+[ext_resource type="PackedScene" uid="uid://c1bc7ee8uib58" path="res://Assets/Retro Tree Pack/Models/Low Res/GLB/small_tree_rt_1.glb" id="7_64158"]
+[ext_resource type="PackedScene" uid="uid://ciljxhf6ym3bg" path="res://Assets/Retro Tree Pack/Models/Low Res/GLB/dead_tree_rt_2.glb" id="8_m0o6o"]
+[ext_resource type="PackedScene" uid="uid://d3ob3aicj2fi" path="res://Assets/Retro Tree Pack/Models/Low Res/GLB/dead_tree_rt_1.glb" id="9_td14v"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mpy1r"]
 sky_top_color = Color(0.32778013, 0.47960955, 0.4962294, 1)
@@ -30,7 +36,7 @@ uv1_triplanar = true
 [node name="Test_Environment" type="Node3D" unique_id=1952562146]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=955465282]
-transform = Transform3D(0.09584576, -0.9568362, 0.2743684, 0, 0.2756374, 0.9612617, -0.9953962, -0.09213286, 0.026418675, 0, 0, 0)
+transform = Transform3D(0.02892952, -0.55158764, -0.83361524, 0.7020764, -0.5824129, 0.40973642, -0.7115139, -0.59711504, 0.3704077, 0, 0, 0)
 light_color = Color(1, 1, 0.93333334, 1)
 shadow_enabled = true
 
@@ -56,3 +62,24 @@ size = Vector3(3, 0.7895508, 10)
 material = SubResource("StandardMaterial3D_5jir0")
 
 [node name="player" parent="." unique_id=1366558878 instance=ExtResource("3_mpy1r")]
+
+[node name="tree_rt_42" parent="." unique_id=1577427063 instance=ExtResource("4_mtpw4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.843055, -0.032627583, -12.348912)
+
+[node name="tree_rt_2_12" parent="." unique_id=1656016731 instance=ExtResource("5_kkdpn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4170399, -0.03262806, -13.702575)
+
+[node name="tree_rt_12" parent="." unique_id=1914637809 instance=ExtResource("6_q11tq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3803978, -0.03262806, -10.012725)
+
+[node name="small_tree_rt_12" parent="." unique_id=545749593 instance=ExtResource("7_64158")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1037903, -0.03262806, -8.175207)
+
+[node name="dead_tree_rt_22" parent="." unique_id=709956681 instance=ExtResource("8_m0o6o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.963578, -0.03262818, -10.027594)
+
+[node name="dead_tree_rt_12" parent="." unique_id=1751223627 instance=ExtResource("9_td14v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5963666, -0.03262818, -7.8036213)
+
+[node name="dead_tree_rt_13" parent="." unique_id=264444638 instance=ExtResource("9_td14v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0297384, -0.03262806, -3.040718)

@@ -1,22 +1,26 @@
 [gd_scene format=3 uid="uid://bwj5y51b6l1ml"]
 
 [ext_resource type="Script" uid="uid://bn6vadf5up1c2" path="res://Scripts/player.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://bhjlmpfsrk3t2" path="res://Assets/Textures/proto_textures/PNG/Purple/texture_05.png" id="2_hqtel"]
 [ext_resource type="Script" uid="uid://c8j23yvurutct" path="res://Scripts/camera_base.gd" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://q2d3d6fps7kw" path="res://camera_shake.gd" id="3_i3pqv"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hh6p0"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_21fgb"]
 height = 1.0
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sweqy"]
+albedo_texture = ExtResource("2_hqtel")
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_hh6p0"]
 
-[node name="player" type="CharacterBody3D" unique_id=1366558878 node_paths=PackedStringArray("standing_collission", "un_crouch_check", "camera_base", "crouch_cam_pos", "stand_cam_pos")]
+[node name="player" type="CharacterBody3D" unique_id=1366558878 node_paths=PackedStringArray("standing_collission", "un_crouch_check", "body", "camera_base")]
 script = ExtResource("1_4flbx")
 standing_collission = NodePath("StandingCollission")
 un_crouch_check = NodePath("unCrouchCheck")
+body = NodePath("Body")
 camera_base = NodePath("Body/CameraBase")
-crouch_cam_pos = NodePath("")
-stand_cam_pos = NodePath("")
 
 [node name="StandingCollission" type="CollisionShape3D" parent="." unique_id=1854767152]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -32,6 +36,7 @@ debug_shape_thickness = 5
 
 [node name="Body" type="MeshInstance3D" parent="." unique_id=242833515]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = SubResource("StandardMaterial3D_sweqy")
 mesh = SubResource("CapsuleMesh_hh6p0")
 
 [node name="CameraBase" type="Node3D" parent="Body" unique_id=1740091066 node_paths=PackedStringArray("camera", "player")]
@@ -40,6 +45,8 @@ script = ExtResource("2_onrkg")
 camera = NodePath("Camera3D")
 player = NodePath("../..")
 
-[node name="Camera3D" type="Camera3D" parent="Body/CameraBase" unique_id=2072096434]
-transform = Transform3D(1, 0, 0, 0, 0.9563048, 0.2923717, 0, -0.2923717, 0.9563048, 0.5, 0, 1.3)
+[node name="Camera3D" type="Camera3D" parent="Body/CameraBase" unique_id=2072096434 node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, 0.98480785, 0.17364821, 0, -0.17364821, 0.98480785, 0.5, -0.100000024, 1.25)
 fov = 90.0
+script = ExtResource("3_i3pqv")
+player = NodePath("../../..")
