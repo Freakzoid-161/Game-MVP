@@ -62,14 +62,15 @@ func _process(delta):
 	camera.position = camera.position.lerp(goal_camera_pos, weight)
 	
 
-func crouch_camera() -> void:
-	goal_camera_pos = Vector3(goal_camera_pos.x,goal_camera_pos.y - 1,goal_camera_pos.z)
-	print(goal_camera_pos)
-	print(start_camera_pos)
-func uncrouch_camera() -> void:
-	goal_camera_pos = Vector3(goal_camera_pos.x,goal_camera_pos.y + 1,goal_camera_pos.z)
-	print(goal_camera_pos)
-	print(start_camera_pos)
+func _on_player_cam_crouch(state) -> void:
+	if state == 1:
+		goal_camera_pos = Vector3(goal_camera_pos.x,goal_camera_pos.y - 1,goal_camera_pos.z)
+		print(goal_camera_pos)
+		print(start_camera_pos)
+	elif state == 0:
+		goal_camera_pos = Vector3(goal_camera_pos.x,goal_camera_pos.y + 1,goal_camera_pos.z)
+		print(goal_camera_pos)
+		print(start_camera_pos)
 
 func aim_camera(fov_strenght) -> void:
 	camera.fov *= fov_strenght*0.9

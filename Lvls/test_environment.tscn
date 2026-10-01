@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://c1bc7ee8uib58" path="res://Assets/Retro Tree Pack/Models/Low Res/GLB/small_tree_rt_1.glb" id="7_64158"]
 [ext_resource type="PackedScene" uid="uid://ciljxhf6ym3bg" path="res://Assets/Retro Tree Pack/Models/Low Res/GLB/dead_tree_rt_2.glb" id="8_m0o6o"]
 [ext_resource type="PackedScene" uid="uid://d3ob3aicj2fi" path="res://Assets/Retro Tree Pack/Models/Low Res/GLB/dead_tree_rt_1.glb" id="9_td14v"]
+[ext_resource type="PackedScene" uid="uid://cr38sxbnnw3x1" path="res://Enemy.tscn" id="10_kkdpn"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mpy1r"]
 sky_top_color = Color(0.32778013, 0.47960955, 0.4962294, 1)
@@ -83,3 +84,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5963666, -0.03262818, -7.80
 
 [node name="dead_tree_rt_13" parent="." unique_id=264444638 instance=ExtResource("9_td14v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0297384, -0.03262806, -3.040718)
+
+[node name="CharacterBody3D" parent="." unique_id=1698336138 instance=ExtResource("10_kkdpn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.46275, 0.9673691, -2.099554)
