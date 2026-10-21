@@ -26,13 +26,13 @@ func _physics_process(delta) -> void:
 		aim.emit()
 
 	if Input.is_action_just_pressed("leftlean"):
-		lean.emit(1)
+		lean.emit(1,1)
 	if Input.is_action_just_released("leftlean"):
-		lean.emit(1)
+		lean.emit(1,2)
 	if Input.is_action_just_pressed("rightlean"):
-		lean.emit(2)
+		lean.emit(2,1)
 	if Input.is_action_just_released("rightlean"):
-		lean.emit(2)
+		lean.emit(2,2)
 
 
 	# Get the input direction and handle the movement/deceleration.

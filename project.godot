@@ -86,6 +86,11 @@ leftlean={
 ]
 }
 
+[layer_names]
+
+3d_physics/layer_5="Detection Layer_01"
+3d_physics/layer_6="Detection Layer_02"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

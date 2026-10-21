@@ -8,23 +8,19 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hh6p0"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_21fgb"]
-height = 1.0
+[sub_resource type="SphereShape3D" id="SphereShape3D_sweqy"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sweqy"]
 albedo_texture = ExtResource("2_hqtel")
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_hh6p0"]
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_hh6p0"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_1jxqw"]
 
-[node name="player" type="CharacterBody3D" unique_id=1366558878 node_paths=PackedStringArray("standing_collission", "un_crouch_check", "playerbody", "camera_base")]
-collision_mask = 3
+[node name="playerCharacter" type="CharacterBody3D" unique_id=1366558878]
+collision_layer = 49
+collision_mask = 49
 script = ExtResource("1_hqtel")
-standing_collission = NodePath("StandingCollission")
-un_crouch_check = NodePath("unCrouchCheck")
-playerbody = NodePath("Body")
-camera_base = NodePath("Body/CameraBase")
 
 [node name="StandingCollission" type="CollisionShape3D" parent="." unique_id=1854767152]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -32,7 +28,7 @@ shape = SubResource("CapsuleShape3D_hh6p0")
 
 [node name="CrouchedCollission" type="CollisionShape3D" parent="." unique_id=867126623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("CapsuleShape3D_21fgb")
+shape = SubResource("SphereShape3D_sweqy")
 
 [node name="unCrouchCheck" type="RayCast3D" parent="." unique_id=1560131834]
 target_position = Vector3(0, 2, 0)
@@ -40,6 +36,7 @@ debug_shape_thickness = 5
 
 [node name="Body" type="MeshInstance3D" parent="." unique_id=242833515]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
 material_override = SubResource("StandardMaterial3D_sweqy")
 mesh = SubResource("CapsuleMesh_hh6p0")
 
@@ -55,16 +52,24 @@ fov = 90.0
 script = ExtResource("3_i3pqv")
 player = NodePath("../../..")
 
-[node name="DetectionArea" type="Area3D" parent="." unique_id=620295029]
-collision_layer = 2
-collision_mask = 3
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" unique_id=586831155]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("SphereShape3D_hh6p0")
-
 [node name="controller" type="Node3D" parent="." unique_id=21464517]
 script = ExtResource("1_4flbx")
+
+[node name="HeadDetection" type="Area3D" parent="." unique_id=1585773755]
+collision_layer = 48
+collision_mask = 48
+
+[node name="HeadDetectionCollider" type="CollisionShape3D" parent="HeadDetection" unique_id=1329029358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("SphereShape3D_1jxqw")
+
+[node name="BodyDetection" type="Area3D" parent="." unique_id=2029952866]
+collision_layer = 16
+collision_mask = 48
+
+[node name="BodyDetectionCollider" type="CollisionShape3D" parent="BodyDetection" unique_id=1545010204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_1jxqw")
 
 [connection signal="cam_crouch" from="." to="Body/CameraBase" method="_on_player_cam_crouch"]
 [connection signal="aim" from="controller" to="." method="_on_controller_aim"]

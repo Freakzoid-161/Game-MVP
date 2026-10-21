@@ -1,17 +1,18 @@
 [gd_scene format=3 uid="uid://cr38sxbnnw3x1"]
 
 [ext_resource type="Script" uid="uid://cp6l3kqrs4jkh" path="res://enemy.gd" id="1_tt7e2"]
-[ext_resource type="Script" uid="uid://c8nvt1l37p47v" path="res://Enemy_detection.gd" id="2_s7bn3"]
+[ext_resource type="Script" uid="uid://3yo6vjvhmemm" path="res://enemy_detection.gd" id="2_s7bn3"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_21fgb"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_hh6p0"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hh6p0"]
-size = Vector3(7, 1, 10)
+size = Vector3(7, 2, 10)
 
-[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1698336138]
+[node name="HostileNpc" type="CharacterBody3D" unique_id=1698336138 node_paths=PackedStringArray("detection_area")]
 script = ExtResource("1_tt7e2")
+detection_area = NodePath("Head/DetectionArea")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1454982385]
 shape = SubResource("CapsuleShape3D_21fgb")
@@ -23,12 +24,25 @@ mesh = SubResource("CapsuleMesh_hh6p0")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="DetectionArea" type="Area3D" parent="Head" unique_id=206893725]
-collision_mask = 3
+collision_layer = 32
+collision_mask = 32
 script = ExtResource("2_s7bn3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Head/DetectionArea" unique_id=836517919]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 4.5)
 shape = SubResource("BoxShape3D_hh6p0")
 
-[node name="RayCast3D" type="RayCast3D" parent="." unique_id=1574047757]
-transform = Transform3D(1.9106855e-15, 4.371139e-07, -1, 1, -4.371139e-07, 0, -4.371139e-08, -10, -4.371139e-08, 0, 1, 0)
+[node name="SeeCheck_1" type="RayCast3D" parent="." unique_id=1574047757]
+transform = Transform3D(1.9106855e-15, 4.371139e-07, -1, 1, -4.371139e-07, 0, -4.371139e-08, -10, -4.371139e-08, 0, 0.5, 0)
+collision_mask = 16
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="SeeCheck_2" type="RayCast3D" parent="." unique_id=426429499]
+transform = Transform3D(1.9106855e-15, 4.371139e-07, -1, 1, -4.371139e-07, 0, -4.371139e-08, -10, -4.371139e-08, 0, 0.5, 0)
+collision_mask = 16
+collide_with_areas = true
+collide_with_bodies = false
+
+[connection signal="area_entered" from="Head/DetectionArea" to="." method="_on_detection_area_area_entered"]
+[connection signal="area_exited" from="Head/DetectionArea" to="." method="_on_detection_area_area_exited"]

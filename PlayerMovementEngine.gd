@@ -1,11 +1,13 @@
 extends CharacterBody3D
+@onready var standing_collission: CollisionShape3D = $StandingCollission
+@onready var un_crouch_check: RayCast3D = $unCrouchCheck
+@onready var body: MeshInstance3D = $Body
 
-@export var standing_collission: CollisionShape3D
+@onready var camera_base: Node3D = $Body/CameraBase
+@onready var standing_detection_collider: CollisionShape3D = $StandingDetection/StandingDetectionCollider
+@onready var crouched_detection_collider: CollisionShape3D = $CrouchedDetection/CrouchedDetectionCollider
 
-@export var un_crouch_check: RayCast3D
-@export var playerbody: MeshInstance3D
 
-@export var camera_base: Node3D
 
 
 var moving: bool = false
@@ -26,6 +28,9 @@ var SPEED: float = speed_base
 const JUMP_VELOCITY = 0
 
 # Called when the node enters the scene tree for the first time.
+
+
+	
 func _physics_process(delta) -> void:
 	# Add the gravity.
 	if not is_on_floor():
@@ -58,20 +63,20 @@ func _on_controller_aim() -> void:
 			camera_base.unaim_camera(90)
 			SPEED /= speed_aimed_mult
 
-func _on_controller_lean(dir) -> void:
-	if dir ==1 and is_on_floor and lean_state != lean.lean_right and lean_state != lean.lean_left:
+func _on_controller_lean(dir,state) -> void:
+	if dir ==1 and state == 1 and is_on_floor and lean_state != lean.lean_right and lean_state != lean.lean_left:
 		lean_state = lean.lean_left
 		camera_base.lean_camera(lean_state)
 		SPEED *= speed_leaned_mult
-	elif dir ==1 and is_on_floor and lean_state == lean.lean_left:
+	elif dir ==1 and  state == 2 and is_on_floor and lean_state == lean.lean_left:
 		camera_base.unlean_camera(lean_state)
 		lean_state = lean.none
 		SPEED /= speed_leaned_mult
-	if dir ==2 and is_on_floor and lean_state != lean.lean_left and lean_state != lean.lean_right:
+	if dir ==2 and  state == 1 and is_on_floor and lean_state != lean.lean_left and lean_state != lean.lean_right:
 		lean_state = lean.lean_right
 		camera_base.lean_camera(lean_state)
 		SPEED *= speed_leaned_mult
-	elif dir ==2 and is_on_floor and lean_state == lean.lean_right:
+	elif dir ==2 and  state == 2 and is_on_floor and lean_state == lean.lean_right:
 		camera_base.unlean_camera(lean_state)
 		lean_state = lean.none
 		SPEED /= speed_leaned_mult
