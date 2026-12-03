@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://cr38sxbnnw3x1"]
 
-[ext_resource type="Script" uid="uid://cp6l3kqrs4jkh" path="res://enemy.gd" id="1_tt7e2"]
-[ext_resource type="Script" uid="uid://3yo6vjvhmemm" path="res://enemy_detection.gd" id="2_s7bn3"]
+[ext_resource type="Script" uid="uid://cp6l3kqrs4jkh" path="res://Scripts/enemy.gd" id="1_tt7e2"]
+[ext_resource type="Script" uid="uid://dv8seict1j80h" path="res://hurt_box.gd" id="2_2hac7"]
+[ext_resource type="Script" uid="uid://3yo6vjvhmemm" path="res://Scripts/enemy_detection.gd" id="2_s7bn3"]
+[ext_resource type="FontFile" uid="uid://cfj8krprpmee7" path="res://Assets/Fonts/dobra-black.otf" id="4_e6d4v"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hh6p0"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_21fgb"]
 
@@ -10,9 +14,18 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_hh6p0"]
 size = Vector3(7, 2, 10)
 
-[node name="HostileNpc" type="CharacterBody3D" unique_id=1698336138 node_paths=PackedStringArray("detection_area")]
+[node name="HostileNpc" type="CharacterBody3D" unique_id=1698336138 groups=["Enemy"]]
+collision_layer = 513
+collision_mask = 513
 script = ExtResource("1_tt7e2")
-detection_area = NodePath("Head/DetectionArea")
+
+[node name="hurt_box" type="Area3D" parent="." unique_id=604637148 groups=["Enemy"]]
+collision_layer = 512
+collision_mask = 512
+script = ExtResource("2_2hac7")
+
+[node name="hurt_collission" type="CollisionShape3D" parent="hurt_box" unique_id=1413326199]
+shape = SubResource("CapsuleShape3D_hh6p0")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1454982385]
 shape = SubResource("CapsuleShape3D_21fgb")
@@ -44,5 +57,36 @@ collision_mask = 16
 collide_with_areas = true
 collide_with_bodies = false
 
+[node name="StateLabel" type="Label3D" parent="." unique_id=516667070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6869187, 0)
+billboard = 1
+fixed_size = true
+text = "STATE : OBLIVIOUS
+DEAD? : NO"
+font = ExtResource("4_e6d4v")
+font_size = 16
+outline_size = 3
+uppercase = true
+width = 500.025
+
+[node name="ComStateFade" type="Timer" parent="." unique_id=921040133]
+process_callback = 0
+wait_time = 2.0
+one_shot = true
+
+[node name="SuspiciousDetect" type="Timer" parent="." unique_id=1020459120]
+process_callback = 0
+wait_time = 2.0
+one_shot = true
+
+[node name="Detection" type="Timer" parent="." unique_id=1536453189]
+process_callback = 0
+wait_time = 3.0
+one_shot = true
+
+[connection signal="hurt" from="hurt_box" to="." method="_on_hurt_box_hurt"]
 [connection signal="area_entered" from="Head/DetectionArea" to="." method="_on_detection_area_area_entered"]
 [connection signal="area_exited" from="Head/DetectionArea" to="." method="_on_detection_area_area_exited"]
+[connection signal="timeout" from="ComStateFade" to="." method="_on_com_state_fade_timeout"]
+[connection signal="timeout" from="SuspiciousDetect" to="." method="_on_suspicious_detect_timeout"]
+[connection signal="timeout" from="Detection" to="." method="_on_detection_timeout"]

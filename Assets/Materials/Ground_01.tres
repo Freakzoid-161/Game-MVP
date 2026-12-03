@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dydbbcqsner0y"]
+
+[ext_resource type="Texture2D" uid="uid://dpttc2kmcmmu7" path="res://Assets/Textures/city urban kenney/asphalt.png" id="1_f6tmt"]
+
+[resource]
+disable_ambient_light = true
+albedo_texture = ExtResource("1_f6tmt")
+roughness_texture_channel = 4
+rim_tint = 0.86
+refraction_scale = -1.0
+uv1_scale = Vector3(10, 10, 10)
+grow_amount = -7.855
+point_size = 21.5
+z_clip_scale = 0.93

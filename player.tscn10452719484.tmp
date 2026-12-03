@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://bwj5y51b6l1ml"]
+
+[ext_resource type="Script" uid="uid://bn6vadf5up1c2" path="res://Scripts/player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://brr3im1mafuum" path="res://Scripts/PlayerMovementEngine.gd" id="1_hqtel"]
+[ext_resource type="Texture2D" uid="uid://bhjlmpfsrk3t2" path="res://Assets/Textures/proto_textures/PNG/Purple/texture_05.png" id="2_hqtel"]
+[ext_resource type="Script" uid="uid://c8j23yvurutct" path="res://Scripts/camera_base.gd" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://b54b0laeq80jn" path="res://Weapon.gd" id="4_sweqy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hh6p0"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_sweqy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sweqy"]
+albedo_texture = ExtResource("2_hqtel")
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_hh6p0"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1jxqw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_21fgb"]
+
+[node name="playerCharacter" type="CharacterBody3D" unique_id=1366558878]
+collision_layer = 48
+collision_mask = 48
+script = ExtResource("1_hqtel")
+
+[node name="StandingCollission" type="CollisionShape3D" parent="." unique_id=1854767152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_hh6p0")
+
+[node name="CrouchedCollission" type="CollisionShape3D" parent="." unique_id=867126623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_sweqy")
+
+[node name="unCrouchCheck" type="RayCast3D" parent="." unique_id=1560131834]
+target_position = Vector3(0, 2, 0)
+debug_shape_thickness = 5
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=242833515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = SubResource("StandardMaterial3D_sweqy")
+mesh = SubResource("CapsuleMesh_hh6p0")
+
+[node name="CameraBase" type="Node3D" parent="Body" unique_id=1740091066 node_paths=PackedStringArray("camera", "player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("2_onrkg")
+camera = NodePath("Camera3D")
+player = NodePath("../..")
+
+[node name="Camera3D" type="Camera3D" parent="Body/CameraBase" unique_id=2072096434]
+transform = Transform3D(1, 0, 0, 0, 0.98480785, 0.17364824, 0, -0.17364824, 0.98480785, 0.5, -0.100000024, 1.25)
+fov = 90.0
+
+[node name="RayCast3D" type="RayCast3D" parent="Body/CameraBase/Camera3D" unique_id=13285313]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, -1.4901161e-08, 10.000002, 0, 0, 0)
+visible = false
+target_position = Vector3(0, 0, -1)
+collision_mask = 512
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("4_sweqy")
+
+[node name="TriggerResist" type="Timer" parent="Body/CameraBase/Camera3D/RayCast3D" unique_id=1148716504]
+process_callback = 0
+wait_time = 0.2
+one_shot = true
+
+[node name="FireRate" type="Timer" parent="Body/CameraBase/Camera3D/RayCast3D" unique_id=2009730734]
+wait_time = 0.5
+
+[node name="controller" type="Node3D" parent="." unique_id=21464517]
+script = ExtResource("1_4flbx")
+
+[node name="HeadDetection" type="Area3D" parent="." unique_id=1585773755]
+collision_layer = 16
+collision_mask = 16
+
+[node name="HeadDetectionCollider" type="CollisionShape3D" parent="HeadDetection" unique_id=1329029358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("SphereShape3D_1jxqw")
+
+[node name="BodyDetection" type="Area3D" parent="." unique_id=2029952866]
+collision_layer = 16
+collision_mask = 16
+
+[node name="BodyDetectionCollider" type="CollisionShape3D" parent="BodyDetection" unique_id=1545010204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_1jxqw")
+
+[node name="VisionDetection" type="Area3D" parent="." unique_id=940887861]
+collision_layer = 32
+collision_mask = 0
+
+[node name="VisionCollider" type="CollisionShape3D" parent="VisionDetection" unique_id=43192814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_21fgb")
+
+[connection signal="cam_crouch" from="." to="Body/CameraBase" method="_on_player_cam_crouch"]
+[connection signal="timeout" from="Body/CameraBase/Camera3D/RayCast3D/TriggerResist" to="Body/CameraBase/Camera3D/RayCast3D" method="_on_trigger_resist_timeout"]
+[connection signal="timeout" from="Body/CameraBase/Camera3D/RayCast3D/FireRate" to="Body/CameraBase/Camera3D/RayCast3D" method="_on_fire_rate_timeout"]
+[connection signal="aim" from="controller" to="." method="_on_controller_aim"]
+[connection signal="crouch" from="controller" to="." method="_on_controller_crouch"]
+[connection signal="jump" from="controller" to="." method="_on_controller_jump"]
+[connection signal="lean" from="controller" to="." method="_on_controller_lean"]
+[connection signal="move" from="controller" to="." method="_on_controller_move"]
+[connection signal="run" from="controller" to="." method="_on_controller_run"]
+[connection signal="shoot" from="controller" to="Body/CameraBase/Camera3D/RayCast3D" method="_on_controller_shoot"]

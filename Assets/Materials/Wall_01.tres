@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://slar8x8arjiq"]
+
+[ext_resource type="Texture2D" uid="uid://pf53d3euj7ai" path="res://Assets/Textures/city urban kenney/tiles.png" id="1_pdhfl"]
+
+[resource]
+albedo_texture = ExtResource("1_pdhfl")
+uv1_scale = Vector3(10, 20, 10)

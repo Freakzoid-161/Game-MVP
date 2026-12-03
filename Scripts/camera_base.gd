@@ -1,7 +1,7 @@
 extends Node3D
 
 
-
+var focused : bool
 
 @export var camera: Camera3D
 
@@ -13,7 +13,7 @@ var camera_rotation: Vector2 = Vector2.ZERO
 
 var mouse_sensitivity: float = 0.001
 
-var base_camera_pos: Vector3 = Vector3(0.5, -0.1, 1.25)
+var base_camera_pos: Vector3 = Vector3(0.75, -0.25, 0.5)
 
 
 var start_camera_pos: Vector3 = base_camera_pos
@@ -28,18 +28,21 @@ var crouched_max_y_camera_rotation: float = 0.75
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	focused = true
 
 func _input(event: InputEvent) -> void:
 	
 	if Input.is_action_just_pressed("exit"):
 		if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+			focused = false
 			
 	if Input.is_action_just_pressed("select"):
 		if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
 			pass
 		else:
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+			focused = true
 
 	if event is InputEventMouseMotion:
 		var mouse_event: Vector2 = event.screen_relative * mouse_sensitivity
@@ -58,17 +61,17 @@ func camera_look(mouse_movement: Vector2) -> void:
 
 func _process(delta):
 	
-	var weight = 1 - exp(-FOLLOW_SPEED * delta)
+	var weight = 1.1 - exp(-FOLLOW_SPEED * delta)
 	camera.position = camera.position.lerp(goal_camera_pos, weight)
 	
 
 func _on_player_cam_crouch(state) -> void:
 	if state == 1:
-		goal_camera_pos = Vector3(goal_camera_pos.x,goal_camera_pos.y - 1,goal_camera_pos.z)
+		goal_camera_pos = Vector3(goal_camera_pos.x,goal_camera_pos.y - 0.5,goal_camera_pos.z)
 		print(goal_camera_pos)
 		print(start_camera_pos)
 	elif state == 0:
-		goal_camera_pos = Vector3(goal_camera_pos.x,goal_camera_pos.y + 1,goal_camera_pos.z)
+		goal_camera_pos = Vector3(goal_camera_pos.x,goal_camera_pos.y + 0.5,goal_camera_pos.z)
 		print(goal_camera_pos)
 		print(start_camera_pos)
 
@@ -82,9 +85,9 @@ func lean_camera(state) -> void:
 		start_camera_pos = camera.position
 		goal_camera_pos = Vector3(goal_camera_pos.x + 0.5,goal_camera_pos.y - 0.5,goal_camera_pos.z - 0.25)
 	elif state == 1:
-		goal_camera_pos = Vector3(goal_camera_pos.x - 1,goal_camera_pos.y - 0.5,goal_camera_pos.z + 0.25)
+		goal_camera_pos = Vector3(goal_camera_pos.x - 1.5,goal_camera_pos.y - 0.5,goal_camera_pos.z + 0.25)
 func unlean_camera(state) -> void:
 	if state == 2:
 		goal_camera_pos = Vector3(goal_camera_pos.x - 0.5,goal_camera_pos.y + 0.5,goal_camera_pos.z + 0.25)
 	elif state == 1:
-		goal_camera_pos = Vector3(goal_camera_pos.x + 1,goal_camera_pos.y + 0.5,goal_camera_pos.z - 0.25)
+		goal_camera_pos = Vector3(goal_camera_pos.x + 1.5,goal_camera_pos.y + 0.5,goal_camera_pos.z - 0.25)

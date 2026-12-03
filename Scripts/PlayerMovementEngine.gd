@@ -10,9 +10,10 @@ extends CharacterBody3D
 
 
 
+
 var moving: bool = false
 signal cam_crouch
-enum stance {stand,crouch}
+enum stance {stand,crouch,run}
 enum lean {none,lean_left,lean_right}
 var lean_state: lean = lean.none
 var stance_state: stance = stance.stand
@@ -24,11 +25,11 @@ const speed_base = 3.5
 const speed_aimed_mult = 0.75
 const speed_crouched_mult = 0.75
 const speed_leaned_mult = 0.25
+const speed_run_mult = 1.5
 var SPEED: float = speed_base
-const JUMP_VELOCITY = 0
+var jump_velocity: float = 2.5
 
 # Called when the node enters the scene tree for the first time.
-
 
 	
 func _physics_process(delta) -> void:
@@ -37,6 +38,7 @@ func _physics_process(delta) -> void:
 		velocity += get_gravity() * delta
 		
 	move_and_slide()
+
 
 
 
@@ -81,9 +83,16 @@ func _on_controller_lean(dir,state) -> void:
 		lean_state = lean.none
 		SPEED /= speed_leaned_mult
 
+func _on_controller_run() -> void:
+	if stance_state == stance.stand:
+		stance_state = stance.run
+		SPEED *=  speed_run_mult
+	elif stance_state == stance.run:
+		stance_state = stance.stand
+		SPEED /= speed_run_mult
 
-
-
+func _on_controller_jump() -> void:
+	velocity.y = jump_velocity
 
 
 

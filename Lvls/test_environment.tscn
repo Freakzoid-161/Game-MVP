@@ -1,14 +1,19 @@
 [gd_scene format=3 uid="uid://jp16stnkt1km"]
 
-[ext_resource type="Texture2D" uid="uid://b52a5ldkrmylv" path="res://Assets/Textures/proto_textures/PNG/Dark/texture_02.png" id="1_tg0c7"]
+[ext_resource type="Material" uid="uid://dydbbcqsner0y" path="res://Assets/Materials/Ground_01.tres" id="1_xpe7u"]
 [ext_resource type="PackedScene" uid="uid://bwj5y51b6l1ml" path="res://player.tscn" id="3_mpy1r"]
+[ext_resource type="Texture2D" uid="uid://bortkqbbvb7dk" path="res://Assets/Textures/essentials Kenney/1×1 Pixels/pixel-black.png" id="4_5jir0"]
 [ext_resource type="PackedScene" uid="uid://cr38sxbnnw3x1" path="res://Enemy.tscn" id="4_xpe7u"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mpy1r"]
-sky_top_color = Color(0.32778013, 0.47960955, 0.4962294, 1)
-sky_horizon_color = Color(0.63858235, 0.6874616, 0.6771528, 1)
-ground_bottom_color = Color(0.14559537, 0.18928322, 0.131428, 1)
-ground_horizon_color = Color(0.63858235, 0.6874616, 0.6771528, 1)
+sky_top_color = Color(0.20276237, 0.23077044, 0.2572978, 1)
+sky_horizon_color = Color(0.48235294, 0.5137255, 0.59607846, 1)
+sky_curve = 0.06529128
+sky_energy_multiplier = 0.75
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0.48235294, 0.5137255, 0.59607846, 1)
+ground_curve = 0.0046651964
+ground_energy_multiplier = 0.25
 
 [sub_resource type="Sky" id="Sky_xpe7u"]
 sky_material = SubResource("ProceduralSkyMaterial_mpy1r")
@@ -16,12 +21,18 @@ sky_material = SubResource("ProceduralSkyMaterial_mpy1r")
 [sub_resource type="Environment" id="Environment_5jir0"]
 background_mode = 2
 sky = SubResource("Sky_xpe7u")
+ambient_light_source = 3
+ambient_light_color = Color(0.10158638, 0.15981266, 0.24907178, 1)
+ambient_light_sky_contribution = 0.45
 ssao_enabled = true
-glow_enabled = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xpe7u"]
-albedo_texture = ExtResource("1_tg0c7")
-uv1_triplanar = true
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.04
+volumetric_fog_albedo = Color(0.60103476, 0.63422704, 0.6301434, 1)
+volumetric_fog_emission = Color(0.08500145, 0.11307181, 0.080670066, 1)
+volumetric_fog_emission_energy = 0.0
+volumetric_fog_length = 103.38
+volumetric_fog_detail_spread = 1.8467175
+volumetric_fog_ambient_inject = 1.05
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hh6p0"]
 size = Vector3(2.581665, 1.6630173, 1)
@@ -29,33 +40,26 @@ size = Vector3(2.581665, 1.6630173, 1)
 [node name="Test_Environment" type="Node3D" unique_id=1952562146]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=955465282]
-transform = Transform3D(0.02892952, -0.55158764, -0.83361524, 0.7020764, -0.5824129, 0.40973642, -0.7115139, -0.59711504, 0.3704077, 0, 0, 0)
-light_color = Color(1, 1, 0.93333334, 1)
+transform = Transform3D(0.5118654, -0.80158615, -0.30895612, -0.74259067, -0.59367913, 0.3100068, -0.43191814, 0.07074629, -0.8991341, 0, -0.23693132, 0)
 shadow_enabled = true
+sky_mode = 1
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=473324369]
 environment = SubResource("Environment_5jir0")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=91081451]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7283936, -0.5326282, -5.029663)
+material_override = ExtResource("1_xpe7u")
 use_collision = true
 collision_layer = 17
 collision_mask = 17
 size = Vector3(50, 1, 50)
-material = SubResource("StandardMaterial3D_xpe7u")
 
-[node name="HostileNpc" parent="." unique_id=1698336138 node_paths=PackedStringArray("player", "see_check_1", "see_check_2", "StandingTarget", "CrouchedTarget") instance=ExtResource("4_xpe7u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.315, 1, -1.967)
-player = NodePath("../playerCharacter")
-see_check_1 = NodePath("SeeCheck_1")
-see_check_2 = NodePath("SeeCheck_2")
-StandingTarget = NodePath("../playerCharacter/HeadDetection")
-CrouchedTarget = NodePath("../playerCharacter/BodyDetection")
-
-[node name="SeeCheck_1" parent="HostileNpc" index="3" unique_id=1574047757]
-transform = Transform3D(1.9106855e-15, 4.371139e-07, -1, 1, -4.371139e-07, 0, -4.371139e-08, -10, -4.371139e-08, 0, 0.9905151, 0)
+[node name="HostileNpc" parent="." unique_id=1698336138 instance=ExtResource("4_xpe7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.089, 1, 0)
 
 [node name="playerCharacter" parent="." unique_id=1366558878 instance=ExtResource("3_mpy1r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9001083, 0, 0)
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1142282876]
 transform = Transform3D(0.94939566, 0, -0.3140826, 0, 1, 0, 0.3140826, 0, 0.94939566, 12.5228615, 1.0264884, 2.7655373)
@@ -85,5 +89,28 @@ collision_mask = 16
 transform = Transform3D(1.0000025, 0, 2.9802322e-07, 0, 1, 0, -2.9802322e-07, 0, 1.0000025, 0.008118629, -0.23522186, 0)
 shape = SubResource("BoxShape3D_hh6p0")
 
-[editable path="HostileNpc"]
+[node name="Control" type="Control" parent="." unique_id=439504915]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 568.0
+offset_top = 344.0
+offset_right = -544.0
+offset_bottom = -264.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=1396124949]
+visible = false
+layout_mode = 0
+offset_top = -32.0
+offset_right = 16.0
+offset_bottom = -16.0
+texture = ExtResource("4_5jir0")
+
+[node name="HostileNpc2" parent="." unique_id=1360413447 instance=ExtResource("4_xpe7u")]
+transform = Transform3D(0.97120035, 0, -0.23826402, 0, 1, 0, 0.23826402, 0, 0.97120035, 7.490183, 0.967371, -19.613623)
+
 [editable path="playerCharacter"]
