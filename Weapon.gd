@@ -3,6 +3,7 @@ extends Node3D
 @onready var shoot_check: RayCast3D = $"."
 @onready var trigger_resist: Timer = $TriggerResist
 @onready var fire_rate: Timer = $FireRate
+@onready var crosshair: Sprite3D = $Crosshair
 
 
 enum attack {off, on, fire}
@@ -16,10 +17,14 @@ var damage = 25
 var trigger_pulled
 var target
 var automatic = false
+var ray_end
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
-
+func _physics_process(delta: float) -> void:
+	if shoot_check.is_colliding():
+		ray_end = shoot_check.get_collision_point()
+		crosshair.global_position = ray_end
 func _on_controller_shoot(press) -> void:
 	if press:
 		trigger_pulled = true

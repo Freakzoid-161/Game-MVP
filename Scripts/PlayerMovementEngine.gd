@@ -6,6 +6,7 @@ extends CharacterBody3D
 @onready var camera_base: Node3D = $Body/CameraBase
 @onready var standing_detection_collider: CollisionShape3D = $StandingDetection/StandingDetectionCollider
 @onready var crouched_detection_collider: CollisionShape3D = $CrouchedDetection/CrouchedDetectionCollider
+@onready var message: Label = $"../Control/Message"
 
 
 
@@ -13,8 +14,12 @@ extends CharacterBody3D
 
 var moving: bool = false
 signal cam_crouch
+
+var isDead = false
 enum stance {stand,crouch,run}
 enum lean {none,lean_left,lean_right}
+
+
 var lean_state: lean = lean.none
 var stance_state: stance = stance.stand
 var aimed: bool = false
@@ -29,6 +34,8 @@ const speed_run_mult = 1.5
 var SPEED: float = speed_base
 var jump_velocity: float = 2.5
 
+var max_health: float = 100
+var health: float = max_health
 # Called when the node enters the scene tree for the first time.
 
 	
@@ -36,8 +43,12 @@ func _physics_process(delta) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-		
 	move_and_slide()
+	
+	if health <= 0:
+		isDead = true
+		message.text = ("STOP!" + "\n" + "YOU ARE DEAD!")
+		print("and im dead")
 
 
 
@@ -110,3 +121,11 @@ func _on_controller_move(input_dir) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 		!moving
+
+
+
+
+
+func _on_hurt_box_phurt(damage) -> void:
+	health -= damage
+	print("yeah it hurts alright")

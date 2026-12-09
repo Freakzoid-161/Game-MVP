@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://csjj3nffhvjay"]
+
+[ext_resource type="Texture2D" uid="uid://bsn6423ty27qd" path="res://Assets/Crosshairs/action_xhairs_by_decoy/xhairs_color/action_xhairs_12.png" id="1_rtxwy"]
+
+[node name="Crosshair" type="Sprite3D" unique_id=1762896091]
+billboard = 2
+double_sided = false
+render_priority = 10
+texture = ExtResource("1_rtxwy")

@@ -27,6 +27,7 @@ project/assembly_name="FPS"
 [global_group]
 
 Enemy=""
+Player=""
 
 [input]
 
@@ -97,6 +98,7 @@ run={
 
 [layer_names]
 
+3d_render/layer_20="Crosshair"
 3d_physics/layer_5="Detection Layer_01"
 3d_physics/layer_6="Detection Layer_02"
 3d_physics/layer_10="firing_layer_01"

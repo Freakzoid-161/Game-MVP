@@ -7,9 +7,9 @@ extends CharacterBody3D
 @onready var StandingTarget: Area3D = $"../playerCharacter/HeadDetection"
 @onready var CrouchedTarget: Area3D = $"../playerCharacter/BodyDetection"
 
-@onready var CombatFadeTimer: Timer = $ComStateFade
-@onready var SusDetect: Timer = $SuspiciousDetect
-@onready var Detect: Timer = $Detection
+@onready var CombatFadeTimer: Timer = $DetectTimers/ComStateFade
+@onready var SusDetect: Timer = $DetectTimers/SuspiciousDetect
+@onready var Detect: Timer = $DetectTimers/Detection
 
 
 
@@ -83,7 +83,7 @@ func _physics_process(delta: float) -> void:
 	StateText_01 = (BaseStateText_01 + state_names[current_state])
 	
 	
-	if in_sight_range and player.stance_state == 0:
+	if in_sight_range and player.stance_state == 0 or in_sight_range and player.stance_state == 2:
 		see_check_1.target_position = see_check_1.to_local(Vector3(player.position.x,player.position.y+1.4,player.position.z))
 		if checkHit == StandingTarget and in_sight_range:
 			if !inVision:

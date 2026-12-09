@@ -2,7 +2,6 @@
 
 [ext_resource type="Material" uid="uid://dydbbcqsner0y" path="res://Assets/Materials/Ground_01.tres" id="1_xpe7u"]
 [ext_resource type="PackedScene" uid="uid://bwj5y51b6l1ml" path="res://player.tscn" id="3_mpy1r"]
-[ext_resource type="Texture2D" uid="uid://bortkqbbvb7dk" path="res://Assets/Textures/essentials Kenney/1×1 Pixels/pixel-black.png" id="4_5jir0"]
 [ext_resource type="PackedScene" uid="uid://cr38sxbnnw3x1" path="res://Enemy.tscn" id="4_xpe7u"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mpy1r"]
@@ -25,7 +24,6 @@ ambient_light_source = 3
 ambient_light_color = Color(0.10158638, 0.15981266, 0.24907178, 1)
 ambient_light_sky_contribution = 0.45
 ssao_enabled = true
-volumetric_fog_enabled = true
 volumetric_fog_density = 0.04
 volumetric_fog_albedo = Color(0.60103476, 0.63422704, 0.6301434, 1)
 volumetric_fog_emission = Color(0.08500145, 0.11307181, 0.080670066, 1)
@@ -36,6 +34,9 @@ volumetric_fog_ambient_inject = 1.05
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hh6p0"]
 size = Vector3(2.581665, 1.6630173, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0w401"]
+size = Vector3(1, 17.381958, 52.64386)
 
 [node name="Test_Environment" type="Node3D" unique_id=1952562146]
 
@@ -65,11 +66,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9001083, 0, 0)
 transform = Transform3D(0.94939566, 0, -0.3140826, 0, 1, 0, 0.3140826, 0, 0.94939566, 12.5228615, 1.0264884, 2.7655373)
 layers = 17
 use_collision = true
+collision_layer = 513
+collision_mask = 513
 size = Vector3(2.602539, 2.4227295, 1)
 
 [node name="Area3D" type="Area3D" parent="CSGBox3D2" unique_id=1965112021]
-collision_layer = 16
-collision_mask = 16
+collision_layer = 528
+collision_mask = 528
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D2/Area3D" unique_id=187502597]
 transform = Transform3D(1.0000025, 0, 2.9802322e-07, 0, 1, 0, -2.9802322e-07, 0, 1.0000025, 0.008112907, 0.051502228, 2.3841858e-07)
@@ -82,15 +85,14 @@ use_collision = true
 size = Vector3(2.602539, 1.1918335, 1)
 
 [node name="Area3D" type="Area3D" parent="CSGBox3D3" unique_id=1193848687]
-collision_layer = 16
-collision_mask = 16
+collision_layer = 528
+collision_mask = 528
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D3/Area3D" unique_id=1650865642]
 transform = Transform3D(1.0000025, 0, 2.9802322e-07, 0, 1, 0, -2.9802322e-07, 0, 1.0000025, 0.008118629, -0.23522186, 0)
 shape = SubResource("BoxShape3D_hh6p0")
 
 [node name="Control" type="Control" parent="." unique_id=439504915]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -102,15 +104,40 @@ offset_bottom = -264.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureRect" type="TextureRect" parent="Control" unique_id=1396124949]
-visible = false
+[node name="Message" type="Label" parent="Control" unique_id=927861329]
 layout_mode = 0
-offset_top = -32.0
-offset_right = 16.0
-offset_bottom = -16.0
-texture = ExtResource("4_5jir0")
+offset_left = -288.0
+offset_top = -168.0
+offset_right = -248.0
+offset_bottom = -145.0
+scale = Vector2(4.2810097, 4.2819633)
+uppercase = true
 
 [node name="HostileNpc2" parent="." unique_id=1360413447 instance=ExtResource("4_xpe7u")]
 transform = Transform3D(0.97120035, 0, -0.23826402, 0, 1, 0, 0.23826402, 0, 0.97120035, 7.490183, 0.967371, -19.613623)
+
+[node name="Walls" type="Area3D" parent="." unique_id=387406124]
+collision_layer = 512
+collision_mask = 512
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls" unique_id=2118525761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.568588, 8.190979, -4.9721375)
+visible = false
+shape = SubResource("BoxShape3D_0w401")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Walls" unique_id=1370767011]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.592, 8.191, -30.460588)
+visible = false
+shape = SubResource("BoxShape3D_0w401")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Walls" unique_id=1729238763]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.5916557, 8.191, 20.230736)
+visible = false
+shape = SubResource("BoxShape3D_0w401")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Walls" unique_id=215081650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.311432, 8.190979, -4.9721375)
+visible = false
+shape = SubResource("BoxShape3D_0w401")
 
 [editable path="playerCharacter"]

@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://dv8seict1j80h" path="res://hurt_box.gd" id="2_2hac7"]
 [ext_resource type="Script" uid="uid://3yo6vjvhmemm" path="res://Scripts/enemy_detection.gd" id="2_s7bn3"]
 [ext_resource type="FontFile" uid="uid://cfj8krprpmee7" path="res://Assets/Fonts/dobra-black.otf" id="4_e6d4v"]
+[ext_resource type="Script" uid="uid://cc6ywv68qqf58" path="res://enemyWeapon.gd" id="4_qp131"]
+[ext_resource type="AudioStream" uid="uid://cinuonw7bkgjl" path="res://Assets/SFX/shot_sfx.wav" id="5_rvmyp"]
+[ext_resource type="AudioStream" uid="uid://cxwf6e0wagpi5" path="res://Assets/SFX/trigger_pull_sfx.wav" id="6_2nxwx"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hh6p0"]
 
@@ -45,6 +48,49 @@ script = ExtResource("2_s7bn3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 4.5)
 shape = SubResource("BoxShape3D_hh6p0")
 
+[node name="Weapon" type="Node3D" parent="Head" unique_id=1192121616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5570489, -1.3077394, 0)
+script = ExtResource("4_qp131")
+
+[node name="RayCast3D" type="RayCast3D" parent="Head/Weapon" unique_id=1035190499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 500, 0, 0, 0)
+target_position = Vector3(0, 0, 1)
+collision_mask = 512
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="FireRate" type="Timer" parent="Head/Weapon" unique_id=450457232]
+process_callback = 0
+wait_time = 0.05
+one_shot = true
+
+[node name="TriggerResist" type="Timer" parent="Head/Weapon" unique_id=1252343828]
+process_callback = 0
+wait_time = 0.25
+one_shot = true
+
+[node name="Reaction" type="Timer" parent="Head/Weapon" unique_id=690771913]
+process_callback = 0
+one_shot = true
+
+[node name="FiringSfx" type="AudioStreamPlayer3D" parent="Head/Weapon" unique_id=1657338073]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.021704853, -0.027680516, 1.03048)
+stream = ExtResource("5_rvmyp")
+attenuation_model = 2
+volume_db = -25.0
+max_db = 2.0
+max_distance = 100.0
+max_polyphony = 10
+panning_strength = 2.0
+emission_angle_enabled = true
+emission_angle_degrees = 75.0
+emission_angle_filter_attenuation_db = -2.5
+
+[node name="TriggerSfx" type="AudioStreamPlayer3D" parent="Head/Weapon" unique_id=1855397891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16173935, 0.7144488)
+stream = ExtResource("6_2nxwx")
+max_polyphony = 2
+
 [node name="SeeCheck_1" type="RayCast3D" parent="." unique_id=1574047757]
 transform = Transform3D(1.9106855e-15, 4.371139e-07, -1, 1, -4.371139e-07, 0, -4.371139e-08, -10, -4.371139e-08, 0, 0.5, 0)
 collision_mask = 16
@@ -69,17 +115,19 @@ outline_size = 3
 uppercase = true
 width = 500.025
 
-[node name="ComStateFade" type="Timer" parent="." unique_id=921040133]
+[node name="DetectTimers" type="Node3D" parent="." unique_id=1186233637]
+
+[node name="ComStateFade" type="Timer" parent="DetectTimers" unique_id=921040133]
 process_callback = 0
 wait_time = 2.0
 one_shot = true
 
-[node name="SuspiciousDetect" type="Timer" parent="." unique_id=1020459120]
+[node name="SuspiciousDetect" type="Timer" parent="DetectTimers" unique_id=1020459120]
 process_callback = 0
 wait_time = 2.0
 one_shot = true
 
-[node name="Detection" type="Timer" parent="." unique_id=1536453189]
+[node name="Detection" type="Timer" parent="DetectTimers" unique_id=1536453189]
 process_callback = 0
 wait_time = 3.0
 one_shot = true
@@ -87,6 +135,9 @@ one_shot = true
 [connection signal="hurt" from="hurt_box" to="." method="_on_hurt_box_hurt"]
 [connection signal="area_entered" from="Head/DetectionArea" to="." method="_on_detection_area_area_entered"]
 [connection signal="area_exited" from="Head/DetectionArea" to="." method="_on_detection_area_area_exited"]
-[connection signal="timeout" from="ComStateFade" to="." method="_on_com_state_fade_timeout"]
-[connection signal="timeout" from="SuspiciousDetect" to="." method="_on_suspicious_detect_timeout"]
-[connection signal="timeout" from="Detection" to="." method="_on_detection_timeout"]
+[connection signal="timeout" from="Head/Weapon/FireRate" to="Head/Weapon" method="_on_fire_rate_timeout"]
+[connection signal="timeout" from="Head/Weapon/TriggerResist" to="Head/Weapon" method="_on_trigger_resist_timeout"]
+[connection signal="timeout" from="Head/Weapon/Reaction" to="Head/Weapon" method="_on_reaction_timeout"]
+[connection signal="timeout" from="DetectTimers/ComStateFade" to="." method="_on_com_state_fade_timeout"]
+[connection signal="timeout" from="DetectTimers/SuspiciousDetect" to="." method="_on_suspicious_detect_timeout"]
+[connection signal="timeout" from="DetectTimers/Detection" to="." method="_on_detection_timeout"]
